@@ -4,11 +4,13 @@ Tela do PrediCasa, que classifica a faixa de aluguel de um imóvel (econômico, 
 
 A previsão é feita pela API do back-end, que fica em outro repositório: [predicasa](https://github.com/henriquexaud/predicasa). Lá estão o notebook, o modelo e os testes.
 
-![Tela do PrediCasa](https://raw.githubusercontent.com/henriquexaud/predicasa/main/docs/tela.png)
+![Tela do PrediCasa](tela.png)
+
+A tela é só preto, branco e cinza e se ajusta ao celular. No topo há três exemplos prontos, um para cada faixa (estúdio em Porto Alegre, dois quartos em São Paulo e alto padrão em São Paulo). Conferi os três no modelo: cada um continua na mesma faixa mesmo mudando área, condomínio ou IPTU em 20%.
 
 ## Arquivos
 
-- `index.html`: o formulário e a área do resultado;
+- `index.html`: o formulário, os exemplos e a área do resultado;
 - `style.css`: o visual;
 - `script.js`: lê o formulário, chama a API e mostra a faixa prevista.
 
@@ -18,7 +20,7 @@ A previsão é feita pela API do back-end, que fica em outro repositório: [pred
 2. Em outro terminal, dentro desta pasta:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
 3. Abra http://127.0.0.1:8000 no navegador.

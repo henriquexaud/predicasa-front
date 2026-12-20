@@ -11,76 +11,128 @@
 </head>
 <body>
   <header class="topo">
-    <h1>Predi<span>Casa</span></h1>
-    <p>Descubra em que faixa de aluguel um imóvel se encaixa, com um modelo de machine learning treinado em 10 mil anúncios reais.</p>
+    <span class="marca">PrediCasa</span>
+    <span class="topo-nota">Classificador de aluguel</span>
   </header>
 
-  <main class="conteudo">
-    <form id="formulario" class="cartao" novalidate>
-      <h2>Dados do imóvel</h2>
-
-      <label class="campo largo">Cidade
-        <select name="cidade" required>
-          <option value="Belo Horizonte">Belo Horizonte</option>
-          <option value="Campinas">Campinas</option>
-          <option value="Porto Alegre">Porto Alegre</option>
-          <option value="Rio de Janeiro">Rio de Janeiro</option>
-          <option value="São Paulo">São Paulo</option>
-        </select>
-      </label>
-
-      <div class="grade">
-        <label class="campo">Área (m²)
-          <input type="number" name="area" min="10" max="1000" required>
-        </label>
-        <label class="campo">Quartos
-          <input type="number" name="quartos" min="1" max="13" required>
-        </label>
-        <label class="campo">Banheiros
-          <input type="number" name="banheiros" min="1" max="10" required>
-        </label>
-        <label class="campo">Vagas
-          <input type="number" name="vagas" min="0" max="12" required>
-        </label>
-        <label class="campo">Andar
-          <input type="number" name="andar" min="0" max="51" placeholder="0 para casa" required>
-        </label>
-        <label class="campo">Condomínio (R$)
-          <input type="number" name="condominio" min="0" max="15000" required>
-        </label>
-        <label class="campo">IPTU mensal (R$)
-          <input type="number" name="iptu" min="0" max="10000" required>
-        </label>
-      </div>
-
-      <div class="opcoes">
-        <label class="opcao"><input type="checkbox" name="pet"> Aceita pet</label>
-        <label class="opcao"><input type="checkbox" name="mobiliado"> Mobiliado</label>
-      </div>
-
-      <p id="erro" class="erro" role="alert" hidden></p>
-
-      <div class="acoes">
-        <button type="button" id="exemplo" class="botao secundario">Preencher exemplo</button>
-        <button type="submit" class="botao">Classificar</button>
-      </div>
-    </form>
-
-    <section id="resultado" class="cartao resultado" aria-live="polite">
-      <h2>Resultado</h2>
-      <div id="vazio" class="vazio">
-        <p>Preencha os dados e clique em <strong>Classificar</strong>.</p>
-      </div>
-      <div id="previsao" hidden>
-        <div id="selo" class="selo"></div>
-        <p id="intervalo" class="intervalo"></p>
-      </div>
-      <p id="info-modelo" class="info-modelo"></p>
+  <main class="pagina">
+    <section class="abertura">
+      <h1>Quanto pede<br>uma casa?</h1>
+      <p class="lead">Metros, quartos, andar, condomínio. Conte como é o imóvel e o modelo diz em que faixa de aluguel ele mora.</p>
     </section>
+
+    <div class="colunas">
+      <form id="formulario" class="formulario" novalidate>
+        <fieldset class="exemplos">
+          <legend>Experimente um exemplo</legend>
+          <div class="exemplos-lista">
+            <button type="button" class="exemplo" data-exemplo="economico">
+              <span class="exemplo-nome">Estúdio</span>
+              <span class="exemplo-local">Porto Alegre · 45 m²</span>
+            </button>
+            <button type="button" class="exemplo" data-exemplo="medio">
+              <span class="exemplo-nome">Dois quartos</span>
+              <span class="exemplo-local">São Paulo · 70 m²</span>
+            </button>
+            <button type="button" class="exemplo" data-exemplo="alto">
+              <span class="exemplo-nome">Alto padrão</span>
+              <span class="exemplo-local">São Paulo · 180 m²</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <section class="grupo">
+          <h2 class="grupo-titulo"><span class="numero">01</span>Onde fica</h2>
+          <div class="grade">
+          <label class="campo">
+            <span class="rotulo">Cidade</span>
+            <select name="cidade" required>
+              <option value="Belo Horizonte">Belo Horizonte</option>
+              <option value="Campinas">Campinas</option>
+              <option value="Porto Alegre">Porto Alegre</option>
+              <option value="Rio de Janeiro">Rio de Janeiro</option>
+              <option value="São Paulo" selected>São Paulo</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span class="rotulo">Andar</span>
+            <input type="number" name="andar" min="0" max="51" inputmode="numeric" placeholder="0 para casa" required>
+          </label>
+        </div>
+        </section>
+
+        <section class="grupo">
+          <h2 class="grupo-titulo"><span class="numero">02</span>Como é</h2>
+          <div class="grade">
+          <label class="campo">
+            <span class="rotulo">Área <small>m²</small></span>
+            <input type="number" name="area" min="10" max="1000" inputmode="numeric" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo">Quartos</span>
+            <input type="number" name="quartos" min="1" max="13" inputmode="numeric" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo">Banheiros</span>
+            <input type="number" name="banheiros" min="1" max="10" inputmode="numeric" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo">Vagas</span>
+            <input type="number" name="vagas" min="0" max="12" inputmode="numeric" required>
+          </label>
+          <div class="opcoes">
+            <label class="opcao"><input type="checkbox" name="pet"><span>Aceita pet</span></label>
+            <label class="opcao"><input type="checkbox" name="mobiliado"><span>Mobiliado</span></label>
+          </div>
+        </div>
+        </section>
+
+        <section class="grupo">
+          <h2 class="grupo-titulo"><span class="numero">03</span>Custos mensais</h2>
+          <div class="grade">
+          <label class="campo">
+            <span class="rotulo">Condomínio <small>R$</small></span>
+            <input type="number" name="condominio" min="0" max="15000" inputmode="numeric" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo">IPTU <small>R$</small></span>
+            <input type="number" name="iptu" min="0" max="10000" inputmode="numeric" required>
+          </label>
+        </div>
+        </section>
+
+        <p id="erro" class="erro" role="alert" hidden></p>
+
+        <button type="submit" class="botao">Classificar</button>
+      </form>
+
+      <aside id="resultado" class="resultado" aria-live="polite">
+        <p class="resultado-titulo">Resultado</p>
+
+        <div id="vazio" class="vazio">
+          <p>Preencha os dados e clique em <strong>Classificar</strong>.</p>
+        </div>
+
+        <div id="previsao" class="previsao" hidden>
+          <p class="previsao-legenda">Este imóvel está na faixa</p>
+          <p id="selo" class="selo"></p>
+          <p id="intervalo" class="intervalo"></p>
+        </div>
+
+        <ol class="regua" aria-hidden="true">
+          <li data-faixa="economico"><span class="regua-barra"></span><span class="regua-nome">Econômico</span><span class="regua-valor">até 1.900</span></li>
+          <li data-faixa="medio"><span class="regua-barra"></span><span class="regua-nome">Médio</span><span class="regua-valor">1.900–4.000</span></li>
+          <li data-faixa="alto"><span class="regua-barra"></span><span class="regua-nome">Alto</span><span class="regua-valor">4.000+</span></li>
+        </ol>
+
+        <p id="info-modelo" class="info-modelo"></p>
+      </aside>
+    </div>
   </main>
 
   <footer class="rodape">
-    MVP da pós-graduação em Engenharia de Software · dados: Brazilian Houses to Rent (2020)
+    <span>MVP · Pós-graduação em Engenharia de Software, PUC-Rio</span>
+    <span>Dados: Brazilian Houses to Rent (2020)</span>
   </footer>
 
   <script src="script.js"></script>
