@@ -6,7 +6,7 @@ A previsão é feita pela API do back-end, que fica em outro repositório: [pred
 
 ![Tela do PrediCasa](tela.png)
 
-A tela é só preto, branco e cinza e se ajusta ao celular. No topo há três exemplos prontos, um para cada faixa (estúdio em Porto Alegre, dois quartos em São Paulo e alto padrão em São Paulo). Conferi os três no modelo: cada um continua na mesma faixa mesmo mudando área, condomínio ou IPTU em 20%.
+A tela é só preto, branco e cinza e se ajusta ao celular. Acima do formulário há três exemplos prontos, um para cada faixa (estúdio em Porto Alegre, dois quartos em São Paulo e alto padrão em São Paulo). Conferi os três no modelo: cada um continua na mesma faixa mesmo mudando área, condomínio ou IPTU em 20%.
 
 ## Arquivos
 
